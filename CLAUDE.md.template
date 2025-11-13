@@ -1,0 +1,107 @@
+
+
+## 🔴 CRITICAL SECURITY RULES（必須遵守）
+
+### Rule #1: クライアントサイドに機密情報ゼロ
+
+**絶対に守ること**: クライアントサイド（HTML, CSS, JavaScript）に以下の機密情報を含めてはいけない
+
+#### ❌ 絶対禁止
+
+```javascript
+// ❌ シークレットキー（sk_で始まる）
+const STRIPE_SECRET_KEY = 'sk_live_xxxxx';
+const STRIPE_SECRET_KEY = 'sk_test_xxxxx';
+
+// ❌ Webhook署名シークレット
+const WEBHOOK_SECRET = 'whsec_xxxxx';
+
+// ❌ パスワード
+const DB_PASSWORD = 'password123';
+
+// ❌ プライベートキー
+const PRIVATE_KEY = '-----BEGIN PRIVATE KEY-----';
+
+// ❌ アクセストークン
+const ACCESS_TOKEN = 'ghp_xxxxxxxxxxxxx';
+```
+
+#### ✅ 許可
+
+```javascript
+// ✅ 公開可能キー（pk_で始まる）のみOK
+const STRIPE_PUBLIC_KEY = 'pk_live_xxxxx';
+const STRIPE_PUBLISHABLE_KEY = 'pk_test_xxxxx';
+```
+
+### Rule #2: 環境変数で管理
+
+**すべての機密情報は環境変数で管理する**
+
+```javascript
+// ✅ 正しい
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+
+// ❌ 間違い
+const stripe = require('stripe')('sk_live_xxxxx');
+```
+
+### Rule #3: .envファイルをGitにコミットしない
+
+**必ず .gitignore に含める:**
+```
+.env
+.env.local
+.env.production
+```
+
+**代わりに使用:** `.env.example`（値は含めない、テンプレートのみ）
+
+### Rule #4: 機密情報パターンの識別
+
+以下のプレフィックスを含むキーは機密情報として扱う：
+- `sk_` - シークレットキー（🔴 機密）
+- `whsec_` - Webhook署名（🔴 機密）
+- `password` - パスワード（🔴 機密）
+- `secret` - シークレット（🔴 機密）
+- `private` - プライベート（🔴 機密）
+- `token` - トークン（🔴 機密）
+- `pk_` - 公開可能キー（🟢 公開可）
+
+### Rule #5: コード生成時の自動チェック
+
+AI（Claude）がコードを生成する際は、以下を自動的にチェック：
+
+1. クライアントサイドファイル（*.html, *.js, *.css）に `sk_`, `whsec_`, `password` などが含まれていないか
+2. 環境変数 `process.env.XXX` が使用されているか
+3. `.env` ファイルが `.gitignore` に含まれているか
+
+**違反した場合**: コード生成を中止し、セキュアな代替案を提示する
+
+### 自動チェックツール
+
+プロジェクトには pre-commit フックが用意されています：
+
+```bash
+# Windows
+install-security-hooks.bat
+
+# macOS/Linux
+./install-security-hooks.sh
+```
+
+これにより、コミット前に自動的に機密情報がチェックされます。
+
+### 詳細ドキュメント
+
+- `SECURITY_RULES.md` - 完全なセキュリティルール
+- `.security/security-patterns.json` - 検出パターン設定
+
+### 違反時の対応
+
+1. コミットを即座に中止
+2. 機密情報を削除
+3. 環境変数に移行
+4. 漏洩した場合はキーを即座に無効化
+
+**このルールは例外なく適用されます。違反は致命的なセキュリティリスクです。**

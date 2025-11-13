@@ -1,0 +1,48 @@
+
+# ==========================================
+# セキュリティ関連（必須）
+# ==========================================
+
+# 環境変数ファイル（機密情報を含む）
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+.env.backup
+.env.old
+
+# セキュリティ設定（プロジェクト固有の場合）
+.security/*.local.json
+
+# ==========================================
+# よくある機密情報ファイル
+# ==========================================
+
+# 認証情報
+credentials.json
+secrets.json
+auth.json
+service-account.json
+
+# 証明書とキー
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+
+# SSH
+id_rsa
+id_rsa.pub
+known_hosts
+
+# AWS
+.aws/credentials
+
+# ==========================================
+# 依存関係
+# ==========================================
+
+node_modules/

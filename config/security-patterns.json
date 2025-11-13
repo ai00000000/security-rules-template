@@ -1,0 +1,108 @@
+{
+  "version": "1.0",
+  "description": "セキュリティチェック用パターン定義",
+  "patterns": {
+    "Stripeシークレットキー（Live）": {
+      "pattern": "sk_live_[A-Za-z0-9]{24,}",
+      "severity": "critical",
+      "message": "Stripe本番環境のシークレットキーが検出されました"
+    },
+    "Stripeシークレットキー（Test）": {
+      "pattern": "sk_test_[A-Za-z0-9]{24,}",
+      "severity": "critical",
+      "message": "Stripeテスト環境のシークレットキーが検出されました"
+    },
+    "Webhook署名シークレット": {
+      "pattern": "whsec_[A-Za-z0-9]{32,}",
+      "severity": "critical",
+      "message": "Webhook署名シークレットが検出されました"
+    },
+    "パスワード": {
+      "pattern": "(password|passwd|pwd)\\s*[:=]\\s*['\"][^'\"]{3,}['\"]",
+      "severity": "high",
+      "message": "パスワードがハードコーディングされています"
+    },
+    "APIシークレット": {
+      "pattern": "api[_-]?secret\\s*[:=]\\s*['\"][^'\"]{3,}['\"]",
+      "severity": "high",
+      "message": "APIシークレットがハードコーディングされています"
+    },
+    "プライベートキー": {
+      "pattern": "-----BEGIN (RSA |EC |)PRIVATE KEY-----",
+      "severity": "critical",
+      "message": "プライベートキーが検出されました"
+    },
+    "GitHubトークン": {
+      "pattern": "ghp_[A-Za-z0-9]{36,}",
+      "severity": "critical",
+      "message": "GitHubアクセストークンが検出されました"
+    },
+    "AWSアクセスキー": {
+      "pattern": "AKIA[0-9A-Z]{16}",
+      "severity": "critical",
+      "message": "AWSアクセスキーが検出されました"
+    },
+    "AWSシークレットキー": {
+      "pattern": "aws_secret_access_key\\s*[:=]\\s*['\"][^'\"]{40}['\"]",
+      "severity": "critical",
+      "message": "AWSシークレットアクセスキーが検出されました"
+    },
+    "Google API Key": {
+      "pattern": "AIza[0-9A-Za-z_-]{35}",
+      "severity": "medium",
+      "message": "Google APIキーが検出されました（制限付きキーか確認してください）"
+    },
+    "データベース接続文字列": {
+      "pattern": "(mongodb|mysql|postgresql)://[^\\s]+:[^\\s]+@",
+      "severity": "critical",
+      "message": "データベース接続文字列（パスワード含む）が検出されました"
+    },
+    "JWTシークレット": {
+      "pattern": "jwt[_-]?secret\\s*[:=]\\s*['\"][^'\"]{8,}['\"]",
+      "severity": "high",
+      "message": "JWTシークレットがハードコーディングされています"
+    }
+  },
+  "excludeDirectories": [
+    "api",
+    "server",
+    "backend",
+    "node_modules",
+    ".git",
+    "dist",
+    "build"
+  ],
+  "excludeFiles": [
+    "*.min.js",
+    "*.bundle.js",
+    "package-lock.json",
+    "yarn.lock"
+  ],
+  "includeFiles": [
+    "*.html",
+    "*.htm",
+    "*.js",
+    "*.jsx",
+    "*.ts",
+    "*.tsx",
+    "*.vue",
+    "*.css",
+    "*.scss",
+    "*.sass",
+    "*.less"
+  ],
+  "allowedPublicKeys": [
+    "pk_live_",
+    "pk_test_",
+    "NEXT_PUBLIC_",
+    "REACT_APP_",
+    "VUE_APP_",
+    "VITE_"
+  ],
+  "customRules": {
+    "checkEnvFiles": true,
+    "checkNodeModules": false,
+    "caseSensitive": true,
+    "maxFileSizeKB": 500
+  }
+}
